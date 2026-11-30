@@ -3,54 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research projects and related publications from the CHAOS Lab.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Research projects at CHAOS Lab.">
   <title>Projects | CHAOS Lab</title>
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/about.css">
   <link rel="icon" href="../assets/chaos-wordmark.png">
   
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="../index.html" aria-label="CHAOS Lab home">
-        <img src="../assets/chaos-wordmark.png" alt="" width="110" height="25"><span>Lab</span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="../index.html">Home</a>
-          <a href="../about/index.html">About</a>
-          <a href="../projects/index.html" aria-current="page">Projects</a>
-      </nav>
-    </div>
+    <a class="wordmark" href="../index.html" aria-label="CHAOS Lab home">
+      <img src="../assets/chaos-wordmark.png" alt="" width="811" height="187">
+      <span>Lab</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="../about/index.html">About</a>
+      <a href="index.html" aria-current="page">Projects</a>
+      <label class="theme-switch">
+        <input type="checkbox" id="light-mode" aria-label="Light mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </label>
+    </nav>
   </header>
-  <main id="main" class="projects">
-<section class="shell page-intro">
-  <h1>Projects</h1>
-  <p class="intro">Project details will be added as the lab develops. In the meantime, these studies offer a look at the research behind CHAOS Lab.</p>
-</section>
-<section class="shell publications" aria-labelledby="related-heading">
-  <h2 id="related-heading">Related research</h2>
-  <article class="publication">
-    <p class="publication-detail">Frontiers in Psychology · 2023</p>
-    <div>
-      <h3><a href="https://doi.org/10.3389/fpsyg.2023.1280566">Scaffolding during game-based learning</a></h3>
-      <p>How different kinds of guidance affect when learners use self-regulation strategies as they play an educational game.</p>
-    </div>
-  </article>
-  <article class="publication">
-    <p class="publication-detail">Metacognition and Learning · 2023</p>
-    <div>
-      <h3><a href="https://link.springer.com/article/10.1007/s11409-023-09346-x">Self-regulation as a complex system</a></h3>
-      <p>How learners’ self-regulation patterns change with different kinds of support in an intelligent tutoring system.</p>
-    </div>
-  </article>
-</section>
+  <main id="main" class="projects" tabindex="-1">
+    <section class="shell page-intro">
+      <h1>Projects</h1>
+      <ul class="student-grid project-grid">
+        <li class="student-placeholder">
+          <div class="student-photo">Image placeholder</div>
+          <h2>Project title</h2>
+          <p>Project description</p>
+        </li>
+        <li class="student-placeholder">
+          <div class="student-photo">Image placeholder</div>
+          <h2>Project title</h2>
+          <p>Project description</p>
+        </li>
+        <li class="student-placeholder">
+          <div class="student-photo">Image placeholder</div>
+          <h2>Project title</h2>
+          <p>Project description</p>
+        </li>
+        <li class="student-placeholder">
+          <div class="student-photo">Image placeholder</div>
+          <h2>Project title</h2>
+          <p>Project description</p>
+        </li>
+        <li class="student-placeholder">
+          <div class="student-photo">Image placeholder</div>
+          <h2>Project title</h2>
+          <p>Project description</p>
+        </li>
+        <li class="student-placeholder">
+          <div class="student-photo">Image placeholder</div>
+          <h2>Project title</h2>
+          <p>Project description</p>
+        </li>
+      </ul>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div><a class="footer-brand" href="../index.html">CHAOS Lab</a><p>College of Education · University of Florida</p></div>
-      <a href="https://education.ufl.edu/faculty/daryn-a-dever/">Dr. Dever’s UF faculty profile</a>
     </div>
   </footer>
 </body>

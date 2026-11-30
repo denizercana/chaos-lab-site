@@ -3,56 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Exploring how learners adapt and self-regulate as they use learning technologies.">
-  <meta name="theme-color" content="#ffffff">
-  <title>CHAOS Lab | University of Florida</title>
-  <link rel="stylesheet" href="assets/site.css">
+  <meta name="description" content="CHAOS Lab studies how learners adapt as they use learning technologies.">
+  <title>CHAOS Lab</title>
   <link rel="icon" href="assets/chaos-wordmark.png">
-  <script src="assets/motion.js" defer></script>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="CHAOS Lab home">
-        <img src="assets/chaos-wordmark.png" alt="" width="110" height="25"><span>Lab</span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="about/index.html">About</a>
-          <a href="projects/index.html">Projects</a>
-      </nav>
-    </div>
+    <a class="wordmark" href="index.html" aria-label="CHAOS Lab home" aria-current="page">
+      <img src="assets/chaos-wordmark.png" alt="" width="811" height="187">
+      <span>Lab</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="about/index.html">About</a>
+      <a href="projects/index.html">Projects</a>
+      <label class="theme-switch">
+        <input type="checkbox" id="light-mode" aria-label="Light mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </label>
+    </nav>
   </header>
-  <main id="main" class="home">
-<section class="shell hero">
-  <div class="hero-copy">
-    <p class="affiliation">University of Florida · College of Education</p>
-    <h1>How learners<br class="hero-break"> adapt</h1>
-    <p class="intro">CHAOS Lab studies how learners plan, monitor, and change their strategies as they work with learning technologies.</p>
-    <a class="button" href="projects/index.html">Explore our research</a>
-  </div>
-  <figure class="stage">
-    <img id="attractor" src="assets/attractor-still.webp" data-loop="assets/attractor-loop.webp"
-         width="640" height="544" alt="The CHAOS Lab attractor, a pair of intertwined burgundy, coral, and gold wings">
-    <button type="button" class="motion-control" data-motion-control aria-controls="attractor" hidden>Play animation</button>
-  </figure>
-</section>
-<section class="research">
-  <div class="shell research-inner">
-    <h2>What we study</h2>
-    <div class="research-grid">
-      <article><h3>Self-regulated learning</h3><p>How learners set goals, check their understanding, and adjust their approach when they get stuck.</p></article>
-      <article><h3>Multimodal data</h3><p>What eye movements, interaction logs, and other signals reveal about learning as it happens.</p></article>
-      <article><h3>Adaptive support</h3><p>How personalized guidance in digital environments can support learners working through complex STEM topics.</p></article>
-    </div>
-  </div>
-</section>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Learning is never a <span class="hero-accent">straight line.</span></h1>
+        <p class="hero-subtitle">We study how learners adapt as they use learning technologies.</p>
+        <a class="research-link" href="#research">Explore our research</a>
+      </div>
+
+      <picture class="attractor attractor-light">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/chaos-attractor.svg#still">
+        <img src="assets/chaos-attractor.svg" width="1080" height="805"
+             alt="CHAOS. Complexity of Human Adaptation for Optimizing Self-Regulation. College of Education, University of Florida.">
+      </picture>
+      <picture class="attractor attractor-dark">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/chaos-attractor-dark.svg#still">
+        <img src="assets/chaos-attractor-dark.svg" width="1080" height="805"
+             alt="CHAOS. Complexity of Human Adaptation for Optimizing Self-Regulation. College of Education, University of Florida.">
+      </picture>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-heading">
+      <div class="research-inner">
+        <h2 id="research-heading">What we study?</h2>
+
+        <div class="research-areas">
+          <svg class="research-route research-route-wide" viewBox="0 0 900 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="research-ink" x2="0" y2="1">
+                <stop class="route-gold"/>
+                <stop class="route-coral" offset=".52"/>
+                <stop class="route-rose" offset="1"/>
+              </linearGradient>
+              <path id="research-curve" pathLength="100"
+                    d="M668 5C515 5 330 19 330 90C330 176 570 172 570 270C570 356 330 359 330 450C330 510 465 533 570 535"
+                    vector-effect="non-scaling-stroke"/>
+              <clipPath id="research-fill"><rect class="route-fill-window" width="900" height="0"/></clipPath>
+              <clipPath id="research-tip"><rect class="route-tip-window" width="900" height="0"/></clipPath>
+            </defs>
+            <use class="route-base" href="#research-curve"/>
+            <use class="route-echo" href="#research-curve" transform="translate(6 0)"/>
+            <use class="route-echo route-echo-fine" href="#research-curve" transform="translate(-6 0)"/>
+            <g clip-path="url(#research-fill)"><use class="route-trail" href="#research-curve"/></g>
+            <g clip-path="url(#research-tip)"><use class="route-point" href="#research-curve"/></g>
+          </svg>
+          <svg class="research-route research-route-narrow" viewBox="0 0 24 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="research-rail-ink" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="12" y2="532">
+                <stop class="route-gold"/>
+                <stop class="route-coral" offset=".52"/>
+                <stop class="route-rose" offset="1"/>
+              </linearGradient>
+              <path id="research-rail" pathLength="100" d="M12 8V532" vector-effect="non-scaling-stroke"/>
+              <clipPath id="research-rail-fill"><rect class="route-fill-window" width="24" height="0"/></clipPath>
+              <clipPath id="research-rail-tip"><rect class="route-tip-window" width="24" height="0"/></clipPath>
+            </defs>
+            <use class="route-base" href="#research-rail"/>
+            <g clip-path="url(#research-rail-fill)"><use class="route-trail" href="#research-rail"/></g>
+            <g clip-path="url(#research-rail-tip)"><use class="route-point" href="#research-rail"/></g>
+          </svg>
+
+          <article class="research-stop">
+            <div class="research-panel">
+              <h3>Self-regulated learning</h3>
+              <p>How learners set goals, check their understanding, and adjust their strategies.</p>
+              <p class="research-example">When a student gets stuck in a science game, do they reread the instructions or try a different strategy?</p>
+            </div>
+          </article>
+          <article class="research-stop">
+            <div class="research-panel">
+              <h3>Multimodal data</h3>
+              <p>What eye movements, interaction logs, and other signals reveal about learning as it happens.</p>
+              <p class="research-example">Where the student looks and what they click can give us clues about when their strategy changes.</p>
+            </div>
+          </article>
+          <article class="research-stop">
+            <div class="research-panel">
+              <h3>Adaptive support</h3>
+              <p>How personalized guidance can help learners tackle complex STEM topics.</p>
+              <p class="research-example">Would a timely hint help the student take the next step?</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
+  <footer class="home-footer">
+    <div class="footer-inner">
       <div><a class="footer-brand" href="index.html">CHAOS Lab</a><p>College of Education · University of Florida</p></div>
-      <a href="https://education.ufl.edu/faculty/daryn-a-dever/">Dr. Dever’s UF faculty profile</a>
     </div>
   </footer>
 </body>

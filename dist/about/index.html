@@ -4,47 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="About the University of Florida CHAOS Lab and Dr. Daryn A. Dever.">
-  <meta name="theme-color" content="#ffffff">
   <title>About | CHAOS Lab</title>
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/about.css">
   <link rel="icon" href="../assets/chaos-wordmark.png">
   
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="../index.html" aria-label="CHAOS Lab home">
-        <img src="../assets/chaos-wordmark.png" alt="" width="110" height="25"><span>Lab</span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="../index.html">Home</a>
-          <a href="../about/index.html" aria-current="page">About</a>
-          <a href="../projects/index.html">Projects</a>
-      </nav>
-    </div>
+    <a class="wordmark" href="../index.html" aria-label="CHAOS Lab home">
+      <img src="../assets/chaos-wordmark.png" alt="" width="811" height="187">
+      <span>Lab</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="../projects/index.html">Projects</a>
+      <label class="theme-switch">
+        <input type="checkbox" id="light-mode" aria-label="Light mode">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
+        </svg>
+      </label>
+    </nav>
   </header>
-  <main id="main" class="about">
-<section class="shell page-intro">
-  <h1>About the lab</h1>
-  <p class="lab-name">Complexity of Human Adaptation for Optimizing Self-Regulation</p>
-  <p class="intro">We study how learners adapt as they take on challenging tasks with technology. We use those insights to design support that responds to what learners need and when they need it.</p>
-</section>
-<section class="shell person-section" aria-labelledby="person-title">
-  <figure class="portrait"><img src="../assets/daryn-dever.webp" width="650" height="461" alt="Dr. Daryn A. Dever"></figure>
-  <div class="person-copy">
-    <p class="affiliation">Lab director</p>
-    <h2 id="person-title">Daryn A. Dever</h2>
-    <p class="role">Assistant Professor, School of Teaching and Learning<br>University of Florida</p>
-    <p>Dr. Dever brings together several kinds of data to study self-regulated learning. Her work examines how game-based learning environments can help students tackle complex STEM topics and how adaptive guidance can support them along the way.</p>
-    <div class="text-links"><a href="https://education.ufl.edu/faculty/daryn-a-dever/">UF faculty profile</a><a href="mailto:ddever@ufl.edu">Email Dr. Dever</a></div>
-  </div>
-</section>
+  <main id="main" class="about" tabindex="-1">
+    <section class="shell page-intro">
+      <h1>About the lab</h1>
+      <p class="intro">At the intersection of complexity, cognition, and learning.</p>
+    </section>
+    <section class="shell person-section" aria-labelledby="person-title">
+      <figure class="portrait"><img src="../assets/daryn-dever.webp" width="650" height="461" alt="Dr. Daryn A. Dever"></figure>
+      <div class="person-copy">
+        <p class="affiliation">Lab director</p>
+        <h2 id="person-title">Daryn A. Dever</h2>
+        <p class="role">Assistant Professor, School of Teaching and Learning<br>University of Florida</p>
+        <p>Dr. Dever brings together several kinds of data to study self-regulated learning. Her work examines how game-based learning environments can help students tackle complex STEM topics and how adaptive guidance can support them along the way.</p>
+        <div class="text-links"><a href="https://education.ufl.edu/faculty/daryn-a-dever/">UF faculty profile</a><a href="mailto:ddever@ufl.edu">Email Dr. Dever</a></div>
+      </div>
+    </section>
+
+    <section class="shell team" aria-labelledby="team-title">
+      <h2 id="team-title">Lab members</h2>
+      <section class="team-group" aria-labelledby="graduate-title">
+        <h3 id="graduate-title">Graduate students</h3>
+        <ul class="student-grid">
+          <li class="student-profile">
+            <img src="../assets/deniz-ercan.jpg" width="920" height="613" alt="Deniz Ercan" loading="lazy">
+            <div class="student-profile-copy">
+              <h4>Deniz Ercan</h4>
+              <p class="student-role">PhD candidate</p>
+              <p>Deniz studies how generative AI and educational games can support learning. Her work combines learning sciences with human-centered design.</p>
+              <div class="text-links"><a href="https://www.linkedin.com/in/denizercana">LinkedIn</a><a href="https://denizercana.com/">Website</a></div>
+            </div>
+          </li>
+          <li class="student-placeholder">
+            <div class="student-photo">Photo placeholder</div>
+            <p>Student name</p>
+          </li>
+        </ul>
+      </section>
+      <section class="team-group" aria-labelledby="undergraduate-title">
+        <h3 id="undergraduate-title">Undergraduate students</h3>
+        <ul class="student-grid">
+          <li class="student-placeholder">
+            <div class="student-photo">Photo placeholder</div>
+            <p>Student name</p>
+          </li>
+          <li class="student-placeholder">
+            <div class="student-photo">Photo placeholder</div>
+            <p>Student name</p>
+          </li>
+        </ul>
+      </section>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div><a class="footer-brand" href="../index.html">CHAOS Lab</a><p>College of Education · University of Florida</p></div>
-      <a href="https://education.ufl.edu/faculty/daryn-a-dever/">Dr. Dever’s UF faculty profile</a>
     </div>
   </footer>
 </body>
