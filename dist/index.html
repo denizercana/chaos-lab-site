@@ -93,6 +93,9 @@
           </svg>
 
           <article class="research-stop">
+            <div class="research-visual research-visual-learning">
+              <img src="assets/2.png" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="research-panel">
               <h3>Self-regulated learning</h3>
               <p>How learners set goals, check their understanding, and adjust their strategies.</p>
@@ -100,6 +103,9 @@
             </div>
           </article>
           <article class="research-stop">
+            <div class="research-visual research-visual-signals">
+              <img src="assets/3.png" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="research-panel">
               <h3>Multimodal data</h3>
               <p>What eye movements, interaction logs, and other signals reveal about learning as it happens.</p>
@@ -107,6 +113,9 @@
             </div>
           </article>
           <article class="research-stop">
+            <div class="research-visual research-visual-support">
+              <img src="assets/4.png" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="research-panel">
               <h3>Adaptive support</h3>
               <p>How personalized guidance can help learners tackle complex STEM topics.</p>
@@ -117,10 +126,37 @@
       </div>
     </section>
   </main>
-  <footer class="home-footer">
+  <footer class="site-footer">
     <div class="footer-inner">
-      <div><a class="footer-brand" href="index.html">CHAOS Lab</a><p>College of Education · University of Florida</p></div>
+      <div class="footer-identity">
+        <a class="wordmark" href="index.html" aria-label="CHAOS Lab home">
+          <img src="assets/chaos-wordmark.png" alt="" width="811" height="187">
+          <span>Lab</span>
+        </a>
+        <p>College of Education · University of Florida</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="about/index.html">About</a>
+        <a href="projects/index.html">Projects</a>
+      </nav>
     </div>
   </footer>
+  <script>
+    if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.intersectionRatio < .5) continue;
+          const stop = entry.target.closest('.research-stop');
+          stop.classList.replace('reveal-pending', 'reveal-visible');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '0px 0px -' + Math.round(window.innerHeight * .25) + 'px 0px', threshold: .5 });
+
+      for (const panel of document.querySelectorAll('.research-panel')) {
+        panel.closest('.research-stop').classList.add('reveal-pending');
+        observer.observe(panel);
+      }
+    }
+  </script>
 </body>
 </html>

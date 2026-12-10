@@ -26,18 +26,18 @@
 
 :root:has(#light-mode:checked) {
   color-scheme: light;
-  --canvas: #fff;
-  --ink: #101e2c;
-  --accent: #87264f;
-  --muted: #46515d;
-  --rule: #e4dfdc;
-  --button-fill: #101e2c;
-  --button-ink: #fff;
-  --gold: #ae6a21;
-  --coral: #be5040;
-  --rose: #9a345f;
-  --glass: #fffcf9d9;
-  --edge: #bc9d9d60;
+  --canvas: #f5f1e9;
+  --ink: #252c2b;
+  --accent: #255e55;
+  --muted: #505955;
+  --rule: #d6cec0;
+  --button-fill: #255e55;
+  --button-ink: #fffdf7;
+  --gold: #99631d;
+  --coral: #aa513b;
+  --rose: #854c68;
+  --glass: #fffcf6;
+  --edge: #d4cabc;
 }
 
 * { box-sizing: border-box; }
@@ -166,7 +166,7 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
 .research-link:hover { background: var(--accent); border-color: var(--accent); color: var(--canvas); }
 
 .research {
-  padding-block: clamp(2.3rem, 4.5vw, 4rem) max(2.3rem, 23svh);
+  padding-block: clamp(2.3rem, 4.5vw, 4rem) max(2.3rem, 13svh);
   scroll-margin-top: .5rem;
   scroll-snap-align: start;
 }
@@ -183,7 +183,7 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
   display: grid;
   grid-auto-rows: 1fr;
   max-width: 78rem;
-  margin: 1.6rem auto 0;
+  margin: 1.1rem auto 0;
   isolation: isolate;
 }
 
@@ -211,21 +211,54 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
 .research-stop {
   --node: 36.6667%;
   --stop-ink: var(--gold);
+  --curve-gap: clamp(3rem, 5vw, 4.5rem);
   position: relative;
   display: grid;
   align-items: center;
-  min-height: clamp(22rem, 72svh, 44rem);
-  padding: .95rem 0 .95rem calc(var(--node) + 1.5rem);
+  min-height: clamp(20rem, 55svh, 35rem);
+  padding: .95rem 0 .95rem calc(var(--node) + var(--curve-gap));
   scroll-snap-align: center;
 }
 
 .research-stop:nth-of-type(2) {
   --node: 63.3333%;
   --stop-ink: var(--coral);
-  padding-inline: 0 calc(100% - var(--node) + 1.5rem);
+  padding-inline: 0 calc(100% - var(--node) + var(--curve-gap));
 }
 
 .research-stop:nth-of-type(3) { --stop-ink: var(--rose); }
+
+.research-visual {
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: calc(100% - var(--node) + clamp(1.5rem, 4vw, 3.5rem));
+  width: min(27%, 20rem);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--stop-ink) 30%, var(--edge));
+  border-radius: .85rem;
+  transform: translateY(-50%);
+}
+
+.research-visual img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 152%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.research-visual-learning img { filter: brightness(1.06); }
+.research-visual-signals img { filter: brightness(1.12) saturate(.88); }
+.research-visual-support img { filter: brightness(.85) saturate(.75); }
+
+.research-stop:nth-of-type(2) .research-visual {
+  right: auto;
+  left: calc(var(--node) + clamp(1.5rem, 4vw, 3.5rem));
+}
 
 .research-stop::before {
   content: "";
@@ -276,6 +309,22 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
   :root { scroll-behavior: smooth; scroll-snap-type: y proximity; }
   .research-link { transition: background-color .2s, border-color .2s; }
 
+  .research-stop.reveal-pending :is(.research-panel, .research-visual) { opacity: 0; }
+  .research-stop.reveal-visible :is(.research-panel, .research-visual) {
+    animation: arrive-research-panel 1.3s ease-in-out both;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .research-panel {
+      transition: translate .28s ease-out, border-color .28s ease-out;
+    }
+
+    .research-panel:hover {
+      translate: 0 -.18rem;
+      border-color: color-mix(in srgb, var(--stop-ink) 35%, var(--edge));
+    }
+  }
+
   @supports (animation-timeline: view()) and (animation-range: entry 50% exit 50%) {
     .research-areas {
       animation: follow-research-path linear both;
@@ -300,12 +349,6 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
       stroke-width: 4.5;
     }
 
-    .research-panel {
-      animation: arrive-research-panel ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 68%;
-    }
-
     .route-echo {
       stroke-dasharray: 28 12 7 10;
     }
@@ -315,8 +358,8 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
 }
 
 @keyframes arrive-research-panel {
-  from { opacity: .18; transform: translateY(.7rem); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes follow-research-path {
@@ -333,8 +376,16 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
   .research-route-narrow { display: block; width: 1.5rem; }
   .research-stop, .research-stop:nth-of-type(2) {
     --node: .75rem;
-    min-height: clamp(19rem, 67svh, 35rem);
+    min-height: clamp(19rem, 56svh, 30rem);
     padding-inline: 1.75rem 0;
+    align-content: center;
+    gap: .75rem;
+  }
+  .research-visual {
+    position: static;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    transform: none;
   }
 }
 
@@ -344,12 +395,33 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
   .theme-switch { width: 2.5rem; }
 }
 
-.home-footer .footer-inner {
-  width: min(100% - 2 * var(--gutter), 84rem);
-  margin-inline: auto;
-  padding-block: 1.6rem;
-  color: var(--muted);
+.site-footer {
+  border-top: 1px solid var(--rule);
+  background:
+    radial-gradient(ellipse at 8% 100%, color-mix(in srgb, var(--coral) 8%, transparent), transparent 65%),
+    color-mix(in srgb, var(--canvas) 90%, var(--ink));
 }
 
-.home-footer .footer-brand { color: var(--ink); font-weight: 620; text-decoration: none; }
-.home-footer p { margin: .3rem 0 0; }
+:root:has(#light-mode:checked) .site-footer {
+  background: #eee8de;
+}
+
+.footer-inner {
+  width: min(100% - 2 * var(--gutter), 84rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 2.5rem;
+  padding-block: clamp(.75rem, 1.5vw, 1.2rem);
+}
+
+.footer-identity .wordmark { width: fit-content; }
+.footer-identity p {
+  margin: .35rem 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.footer-nav { flex-wrap: wrap; color: var(--muted); }
