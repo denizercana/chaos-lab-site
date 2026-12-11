@@ -10,6 +10,8 @@
   <link rel="icon" href="../assets/chaos-wordmark.png">
   <script src="../assets/clean-url.js" defer></script>
   
+  <script src="../assets/navigation.js" defer></script>
+  <script src="../assets/section-reveal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,9 +21,11 @@
       <img src="../assets/chaos-wordmark.png" alt="" width="811" height="187">
       <span>Lab</span>
     </a>
-    <nav aria-label="Main navigation">
-      <a href="../about/">About</a>
-      <a href="./" aria-current="page">Projects</a>
+    <div class="header-actions">
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="../about/">About</a>
+        <a href="./" aria-current="page">Projects</a>
+      </nav>
       <label class="theme-switch">
         <input type="checkbox" id="light-mode" aria-label="Light mode">
         <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -32,7 +36,10 @@
           <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
         </svg>
       </label>
-    </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
   </header>
   <main id="main" class="projects" tabindex="-1">
     <section class="shell page-intro">

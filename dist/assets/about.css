@@ -67,10 +67,11 @@
 .team-group + .team-group { margin-top: 2.35rem; }
 
 .team-group h3 {
-  margin: 0;
-  font-size: clamp(1.16rem, 2.2vw, 1.65rem);
-  font-weight: 560;
-  letter-spacing: -.02em;
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 620;
+  letter-spacing: -.03em;
 }
 
 .student-grid {
@@ -121,8 +122,15 @@
   .portrait { max-width: 34rem; }
 }
 
-@media (max-width: 520px) {
-  .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+@media (max-width: 1024px) {
+  .team .student-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 42rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .team .student-grid { grid-template-columns: minmax(0, 1fr); max-width: 28rem; }
 }
 
 .projects .shell {
@@ -140,10 +148,24 @@
 .project-grid h2 { margin: 1rem 1rem .3rem; font-size: 1.2rem; }
 .project-grid p { padding: 0 1rem 1.1rem; color: var(--muted); font-weight: 400; }
 
-@media (max-width: 760px) {
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-entering {
+    opacity: 0;
+    translate: 0 var(--reveal-offset, .65rem);
+  }
+
+  [data-section-reveal] { --reveal-offset: .3rem; }
+
+  .reveal-visible {
+    transition: opacity .5s ease-out, translate .5s ease-out;
+    transition-delay: var(--reveal-delay, 0s);
+  }
+}
+
+@media (max-width: 1024px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 600px) {
   .project-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -7,6 +7,7 @@
   <title>CHAOS Lab</title>
   <link rel="icon" href="assets/chaos-wordmark.png">
   <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -16,9 +17,11 @@
       <img src="assets/chaos-wordmark.png" alt="" width="811" height="187">
       <span>Lab</span>
     </a>
-    <nav aria-label="Main navigation">
-      <a href="about/">About</a>
-      <a href="projects/">Projects</a>
+    <div class="header-actions">
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="about/">About</a>
+        <a href="projects/">Projects</a>
+      </nav>
       <label class="theme-switch">
         <input type="checkbox" id="light-mode" aria-label="Light mode">
         <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -29,7 +32,10 @@
           <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
         </svg>
       </label>
-    </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
@@ -78,12 +84,12 @@
           </svg>
           <svg class="research-route research-route-narrow" viewBox="0 0 24 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="research-rail-ink" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="12" y2="532">
+              <linearGradient id="research-rail-ink" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="12" y2="540">
                 <stop class="route-gold"/>
                 <stop class="route-coral" offset=".52"/>
                 <stop class="route-rose" offset="1"/>
               </linearGradient>
-              <path id="research-rail" pathLength="100" d="M12 8V532" vector-effect="non-scaling-stroke"/>
+              <path id="research-rail" pathLength="100" d="M12 8V540" vector-effect="non-scaling-stroke"/>
               <clipPath id="research-rail-fill"><rect class="route-fill-window" width="24" height="0"/></clipPath>
               <clipPath id="research-rail-tip"><rect class="route-tip-window" width="24" height="0"/></clipPath>
             </defs>
@@ -143,19 +149,51 @@
   </footer>
   <script>
     if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.intersectionRatio < .5) continue;
-          const stop = entry.target.closest('.research-stop');
-          stop.classList.replace('reveal-pending', 'reveal-visible');
-          observer.unobserve(entry.target);
-        }
-      }, { rootMargin: '0px 0px -' + Math.round(window.innerHeight * .25) + 'px 0px', threshold: .5 });
-
-      for (const panel of document.querySelectorAll('.research-panel')) {
-        panel.closest('.research-stop').classList.add('reveal-pending');
-        observer.observe(panel);
+      function revealPanel(panel) {
+        panel.closest('.research-stop').classList.replace('reveal-pending', 'reveal-visible');
       }
+
+      function revealPanels(entries, observer) {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= observer.thresholds[0]) {
+            revealPanel(entry.target);
+          } else if (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.top) {
+            entry.target.closest('.research-stop').classList.replace('reveal-visible', 'reveal-pending');
+          }
+        }
+      }
+
+      const observer = new IntersectionObserver(revealPanels, {
+        rootMargin: '0px 0px -' + Math.round(window.innerHeight * .25) + 'px 0px',
+        threshold: .5,
+      });
+      const finalObserver = new IntersectionObserver(revealPanels, { threshold: .15 });
+      const panels = [...document.querySelectorAll('.research-panel')];
+      const finalPanel = panels.at(-1);
+      const stackedLayout = window.matchMedia('(max-width: 700px)').matches;
+
+      function revealTarget(panel) {
+        if (stackedLayout && panel !== panels[0]) {
+          return panel.closest('.research-stop').querySelector('.research-visual') || panel;
+        }
+        return panel;
+      }
+
+      for (const panel of panels) {
+        const stop = panel.closest('.research-stop');
+        stop.classList.add('reveal-pending');
+        const panelObserver = panel === finalPanel ? finalObserver : observer;
+        panelObserver.observe(revealTarget(panel));
+      }
+
+      function revealAtPageEnd() {
+        const page = document.scrollingElement;
+        if (page.scrollHeight - page.scrollTop - page.clientHeight > 4) return;
+        revealPanel(finalPanel);
+      }
+
+      window.addEventListener('scroll', revealAtPageEnd, { passive: true });
+      revealAtPageEnd();
     }
   </script>
 </body>

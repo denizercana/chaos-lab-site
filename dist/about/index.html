@@ -10,6 +10,8 @@
   <link rel="icon" href="../assets/chaos-wordmark.png">
   <script src="../assets/clean-url.js" defer></script>
   
+  <script src="../assets/navigation.js" defer></script>
+  <script src="../assets/section-reveal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,9 +21,11 @@
       <img src="../assets/chaos-wordmark.png" alt="" width="811" height="187">
       <span>Lab</span>
     </a>
-    <nav aria-label="Main navigation">
-      <a href="./" aria-current="page">About</a>
-      <a href="../projects/">Projects</a>
+    <div class="header-actions">
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="./" aria-current="page">About</a>
+        <a href="../projects/">Projects</a>
+      </nav>
       <label class="theme-switch">
         <input type="checkbox" id="light-mode" aria-label="Light mode">
         <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -32,14 +36,17 @@
           <path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
         </svg>
       </label>
-    </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
   </header>
   <main id="main" class="about" tabindex="-1">
     <section class="shell page-intro">
       <h1>About the lab</h1>
       <p class="intro">At the intersection of complexity, cognition, and learning.</p>
     </section>
-    <section class="shell person-section" aria-labelledby="person-title">
+    <section class="shell person-section" aria-labelledby="person-title" data-section-reveal>
       <figure class="portrait"><img src="../assets/daryn-dever.webp" width="650" height="461" alt="Dr. Daryn A. Dever"></figure>
       <div class="person-copy">
         <p class="affiliation">Lab director</p>
@@ -52,7 +59,7 @@
 
     <section class="shell team" aria-labelledby="team-title">
       <h2 id="team-title">Lab members</h2>
-      <section class="team-group" aria-labelledby="graduate-title">
+      <section class="team-group" aria-labelledby="graduate-title" data-section-reveal>
         <h3 id="graduate-title">Graduate students</h3>
         <ul class="student-grid">
           <li class="student-profile">
@@ -68,14 +75,14 @@
             <img src="../assets/maryam-aslam.jpg" width="707" height="741" alt="Maryam Aslam" loading="lazy">
             <div class="student-profile-copy">
               <h4>Maryam Aslam</h4>
-              <p class="student-role">PhD student</p>
-              <p>Graduate Research Assistant, University of Florida</p>
-              <div class="text-links"><a href="https://www.linkedin.com/in/maryam-aslam-4bb1971aa/">LinkedIn</a></div>
+              <p class="student-role">PhD student in Educational Technology</p>
+              <p>Maryam is interested in finding creative ways to bring technology and game-based approaches into education. She enjoys exploring how adaptive learning, AI, and interactive activities can help students understand concepts, overcome challenges, and become more confident learners.</p>
+              <div class="text-links"><a href="https://www.linkedin.com/in/maryam-aslam-4bb1971aa/">LinkedIn</a><a href="https://maryamaslam10.github.io/My_eportfolio/">Portfolio</a></div>
             </div>
           </li>
         </ul>
       </section>
-      <section class="team-group" aria-labelledby="undergraduate-title">
+      <section class="team-group" aria-labelledby="undergraduate-title" data-section-reveal>
         <h3 id="undergraduate-title">Undergraduate students</h3>
         <ul class="student-grid">
           <li class="student-profile" id="sumyut-reddy">
