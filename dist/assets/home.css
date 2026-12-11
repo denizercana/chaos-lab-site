@@ -150,6 +150,7 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
 .attractor, .attractor img { width: 100%; }
 .attractor { max-width: 36rem; justify-self: center; }
 .attractor img { height: auto; }
+.attractor-replay { display: none; }
 
 .research-link {
   display: inline-flex;
@@ -428,6 +429,23 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
   .hero .research-link { margin-top: 1.35rem; }
   .attractor { grid-row: 1; width: min(82%, 19rem); }
   .attractor img { display: block; }
+  .attractor-replay:not([hidden]) {
+    display: grid;
+    grid-area: 1 / 1;
+    place-self: end;
+    place-items: center;
+    z-index: 1;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--canvas);
+    color: var(--muted);
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .attractor-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .research-stop, .research-stop:nth-of-type(2) {
     grid-template-columns: minmax(0, 1fr);
     gap: .75rem;
