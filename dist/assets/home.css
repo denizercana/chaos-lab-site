@@ -331,28 +331,22 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
     }
   }
 
+  .route-motion .route-trail, .route-motion .route-point { display: inline; }
+  .route-trail { stroke: url("#research-ink"); stroke-width: 2.5; }
+  .route-point { stroke: var(--gold); stroke-width: 4.5; }
+
   @supports (animation-timeline: view()) and (animation-range: entry 50% exit 50%) {
-    .research-areas {
+    .research-areas:not(.route-motion) {
       animation: follow-research-path linear both;
       animation-timeline: view();
       animation-range: entry 50% exit 50%;
     }
 
-    .route-trail, .route-point { display: inline; }
-    .route-fill-window { height: var(--research-progress); }
-    .route-tip-window {
+    .research-areas:not(.route-motion) :is(.route-trail, .route-point) { display: inline; }
+    .research-areas:not(.route-motion) .route-fill-window { height: var(--research-progress); }
+    .research-areas:not(.route-motion) .route-tip-window {
       y: max(0%, calc(var(--research-progress) - 1.2%));
       height: min(var(--research-progress), 1.2%);
-    }
-
-    .route-trail {
-      stroke: url("#research-ink");
-      stroke-width: 2.5;
-    }
-
-    .route-point {
-      stroke: var(--gold);
-      stroke-width: 4.5;
     }
 
     .route-echo {
@@ -372,7 +366,7 @@ nav a:hover { color: var(--accent); text-decoration: underline; text-underline-o
   :root { scroll-snap-type: none; }
   .hero { min-height: auto; }
   .research { padding-bottom: clamp(2rem, 6vw, 4rem); }
-  .research-areas { grid-auto-rows: auto; gap: 1.5rem; animation-range: entry 50% exit 0%; }
+  .research-areas { grid-auto-rows: auto; gap: 1.5rem; }
   .research-route-wide { display: none; }
   .research-route-narrow { display: block; width: 1.5rem; }
   .research-stop, .research-stop:nth-of-type(2) {
